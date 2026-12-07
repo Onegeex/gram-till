@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gram Till · Privacy policy</title>
+<style>
+  body { margin: 0; background: #0b0f0d; color: #e6ece8; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 22px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; color: #3ddc84; }
+  p, li { color: #c4cdc8; }
+  .muted { color: #8a958f; font-size: 14px; }
+  a { color: #3ddc84; }
+  code { background: #17201b; padding: 1px 5px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td, th { text-align: left; padding: 8px 10px; border-bottom: 1px solid #1f2a24; vertical-align: top; }
+  th { color: #8a958f; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gram Till privacy policy</h1>
+  <p class="muted">Last updated 7 December 2026 · App: Gram Till (<code>app.gramtill.glasses</code>) for Even Realities G2</p>
+
+  <p>Gram Till is a payment till. A seller wears G2 glasses, speaks a short charge command, and the customer pays in TON through a Telegram link. This page explains what the app collects and why. It is written by the developer, Abdulrahman Abiola Omidiran, who runs every server listed below.</p>
+
+  <h2>Permissions the glasses app asks for</h2>
+  <table>
+    <tr><th>Permission</th><th>What it is used for</th></tr>
+    <tr><td><code>g2-microphone</code></td><td>Only after you tap the glasses to start listening, the app records a few seconds of audio so it can understand a command like “charge Maria twelve”. Listening stops on its own after a short silence. Nothing is recorded without a tap.</td></tr>
+    <tr><td><code>network</code></td><td>Talks only to the Gram Till server at <code>https://gram-till.vercel.app</code>, to show your till, send payment requests and receive “paid” updates.</td></tr>
+  </table>
+
+  <h2>What we store</h2>
+  <ul>
+    <li><b>Shop details</b> you give the Telegram bot: shop name, the TON wallet address you get paid to, your Telegram chat id, time zone and language.</li>
+    <li><b>Orders</b>: the customer label you say (a first name, “Table 4”, “Walk-in”), item, amount, the order code and its status.</li>
+    <li><b>Customers</b> you add: a name and, if they open a pay link through the bot, their Telegram chat id so they get the request and receipt.</li>
+    <li><b>Payments</b>: the public on-chain transaction details (sender address, amount, comment, hash) that match your orders.</li>
+    <li><b>Pairing</b>: a random device token so the glasses stay paired to your shop. It is kept in the Even app's storage on your phone.</li>
+  </ul>
+
+  <h2>Voice audio</h2>
+  <p>The short audio clip is sent from our server to Groq (<code>api.groq.com</code>) for speech-to-text, and the text is turned into a command. We do not keep the audio. The recognised text is kept only briefly in short-lived server logs, to fix recognition mistakes, and is not used for anything else. Groq's handling is covered by its own policy at <a href="https://groq.com/privacy-policy/">groq.com/privacy-policy</a>.</p>
+
+  <h2>Services we use</h2>
+  <table>
+    <tr><th>Domain</th><th>Run by</th><th>Purpose</th></tr>
+    <tr><td><code>gram-till.vercel.app</code></td><td>The developer (hosted on Vercel)</td><td>The till server, pay pages and this policy</td></tr>
+    <tr><td>Neon Postgres</td><td>The developer (hosted on Neon)</td><td>Stores the data listed above</td></tr>
+    <tr><td><code>api.telegram.org</code></td><td>Telegram</td><td>The @GramTillBot messages: payment requests, receipts and alerts</td></tr>
+    <tr><td><code>toncenter.com</code></td><td>TON Center</td><td>Reading public TON transactions to see when an order is paid</td></tr>
+    <tr><td><code>api.groq.com</code></td><td>Groq</td><td>Speech-to-text for voice commands</td></tr>
+  </table>
+  <p>The glasses app itself connects only to <code>gram-till.vercel.app</code>; the other services are called from our server.</p>
+
+  <h2>Money</h2>
+  <p>Gram Till never holds funds and never asks for keys or seed phrases. Customers pay straight from their own wallet to the seller's wallet. Gram Till only watches the public blockchain to mark an order paid. It gives no financial advice.</p>
+
+  <h2>Sharing</h2>
+  <p>We do not sell data or use it for ads. Data is shared only with the services above, to make the till work, or when required by law.</p>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>Unpair the glasses any time from the phone screen (“Disconnect”).</li>
+    <li>To delete your shop and all of its orders and customers, message the developer (contact below). It is done within 7 days.</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>Questions or deletion requests: message the developer through <a href="https://t.me/GramTillBot">@GramTillBot</a> or open an issue at <a href="https://github.com/Onegeex/gram-till/issues">github.com/Onegeex/gram-till</a>.</p>
+</main>
+</body>
+</html>
